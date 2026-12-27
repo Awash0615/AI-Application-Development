@@ -1,0 +1,32 @@
+[
+    {
+        "Ticket_ID": 101,
+        "Description": "Printer Not Working",
+        "Priority": "low"
+    },
+    {
+        "Ticket_ID": 102,
+        "Description": "Network down",
+        "Priority": "high"
+    },
+    {
+        "Ticket_ID": 103,
+        "Description": "User cannot login",
+        "Priority": "high"
+    },
+    {
+        "Ticket_ID": 104,
+        "Description": "User password reset",
+        "Priority": "high"
+    },
+    {
+        "Ticket_ID": 105,
+        "Description": "User pc crashes",
+        "Priority": "high"
+    },
+    {
+        "Ticket_ID": 106,
+        "Description": "App not working",
+        "Priority": "high"
+    }
+]
