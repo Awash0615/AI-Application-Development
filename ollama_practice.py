@@ -1,4 +1,5 @@
 import requests
+import json
 
 url = "http://localhost:11434/api/chat"
 messages = []
@@ -7,7 +8,8 @@ def send_message(messages):
     payload = {
             "model" : "qwen3:4b",
             "messages" : messages,
-            "stream" : False
+            "stream" : False,
+            "format" : "json"
         }
     try:
         response = requests.post(url, json=payload, timeout=500)
@@ -22,10 +24,25 @@ def send_message(messages):
 
 def display_response(ai_response):
     print("Response received successfully")
-    print(ai_response["message"]["content"])
+    json_response = json.loads(ai_response["message"]["content"])
+    print(f"Issue Category: {json_response['category']}\nIssue Priority: {json_response['priority']}\nIssue Description: {json_response['issue']}")
 
 def main():
-    messages = []
+    messages = [
+        {
+            "role": "system",
+            "content": """You are a helpful IT support assistant.
+                        Explain technical problems in simple language.
+
+                        Return every troubleshooting response as a JSON object
+                        containing exactly these lowercase keys:
+                        - category
+                        - priority
+                        - issue
+
+                        Use descriptive string values for each field."""
+        }
+    ]
 
     while True:
         prompt = input("Ask your AI agent anything! ('exit' to stop!):  ").strip()
