@@ -24,8 +24,16 @@ def send_message(messages):
 
 def display_response(ai_response):
     print("Response received successfully")
-    json_response = json.loads(ai_response["message"]["content"])
-    print(f"Issue Category: {json_response['category']}\nIssue Priority: {json_response['priority']}\nIssue Description: {json_response['issue']}")
+    
+    try:
+        json_response = json.loads(ai_response["message"]["content"])
+        if isinstance(json_response, dict):
+            print(f"Issue Category: {json_response.get('category', 'Not Provided')}\nIssue Priority: {json_response.get('priority', 'Not Provided')}\nIssue Description: {json_response.get('issue', 'Not Provided')}")
+        else:
+            print("Response is not a dictionary!")
+    except json.JSONDecodeError as e:
+        print(f"Invalid JSON response : {e}")
+    
 
 def main():
     messages = [
